@@ -89,6 +89,10 @@ Optional:
             - lambda_arn (required)
             - s3_bucket (required)
         - role_arn (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -201,6 +205,11 @@ EOT
         s3_bucket  = string
       }))
       role_arn = optional(string)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
   }))
   validation {

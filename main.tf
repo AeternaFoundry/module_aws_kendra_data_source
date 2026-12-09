@@ -182,5 +182,14 @@ resource "aws_kendra_data_source" "kendra_data_sources" {
       role_arn = custom_document_enrichment_configuration.value.role_arn
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
